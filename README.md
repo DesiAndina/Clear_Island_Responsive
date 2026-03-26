@@ -1,1 +1,0 @@
-# Clear_Island_Responsive

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://use.typekit.net/lvv3fbx.css">
+
+<title>Clear Island</title>
+
+<style>
+
+/* Fonts */
+@font-face {
+  font-family: "antarctican-headline";
+  src: url("https://use.typekit.net/af/1b9c8e/00000000000000003b9b3a0c/27/l?subset_id=2&fvd=n7&v=3") format("woff2"),
+       url("https://use.typekit.net/af/1b9c8e/00000000000000003b9b3a0c/27/d?subset_id=2&fvd=n7&v=3") format("woff"),
+       url("https://use.typekit.net/af/1b9c8e/00000000000000003b9b3a0c/27/a?subset_id=2&fvd=n7&v=3") format("opentype");
+}
+
+body{
+  margin:0;
+  padding:0;
+  font-family:"Plus Jakarta Sans", sans-serif;
+}
+
+/* H1 */
+h1{
+  font-family:"antarctican-headline", sans-serif;
+  font-size:80px;
+  font-style:normal;
+  font-weight:700;
+  line-height:80px;
+  letter-spacing:1.28px;
+  text-transform:uppercase;
+  color:#FFF;
+}
+
+/* H2 */
+h2{
+  font-family:"antarctican-headline", sans-serif;
+  font-size:48px;
+  font-style:normal;
+  font-weight:500;
+  line-height:50px;
+  text-transform:uppercase;
+  color:#244F6E;
+}
+
+/* H3 */
+h3{
+  font-family:"antarctican-headline", sans-serif;
+  font-size:24px;
+  font-style:normal;
+  font-weight:400;
+  line-height:28px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  color:#244F6E;
+}
+
+  h4{
+    font-family:"antarctican-headline", sans-serif;
+    font-size:9px;
+    font-weight:400;
+    font-family:"Plus Jakarta Sans", sans-serif;
+    font-style:light;
+
+  }
+/* Paragraph */
+p{
+  font-family:"Plus Jakarta Sans", sans-serif;
+  font-size:12px;
+  font-style:normal;
+  font-weight:300;
+  line-height:20px;
+  letter-spacing:0.6px;
+  
+}
+
+a{
+  font-family:"Plus Jakarta Sans", sans-serif;
+  font-size:10px;
+  font-style:normal;
+  font-weight:300;
+  line-height:20px;
+  letter-spacing:0.6px;
+  
+}
+
+li{
+  font-family:"Plus Jakarta Sans", sans-serif;
+  font-size:12px;
+  font-style:normal;
+  font-weight:300;
+  line-height:40px;
+  letter-spacing:0.6px;
+  color:#ffffff;
+}
+
+/* Hamburger Menu */
+.menu-button{
+  position:absolute;
+  top:55px;
+  right:30px;
+  z-index:30;
+  width:50px;
+  height:50px;
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:6px;
+  padding:0;
+  transition:opacity 0.3s ease;
+}
+
+.menu-button span{
+  display:block;
+  width:32px;
+  height:3px;
+  background:#ffffff;
+  border-radius:2px;
+  margin-left:auto;
+  transition:all 0.3s ease;
+}
+
+.menu-overlay{
+  position:fixed;
+  top:0;
+  right:0;
+  width:100%;
+  height:100vh;
+  background:#244F6E;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translateY(-30px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease,
+    visibility 0.45s ease;
+}
+
+.menu-overlay.open{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+
+.menu-overlay nav{
+  text-align:center;
+  transform:translateY(-10px);
+  transition:transform 0.45s ease;
+}
+
+.menu-overlay.open nav{
+  transform:translateY(0);
+}
+
+.menu-overlay a{
+  display:block;
+  margin:20px 0;
+  text-decoration:none;
+  font-family:"antarctican-headline", sans-serif;
+  font-size:50px;
+  font-style:normal;
+  font-weight:400;
+  line-height:120px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  color:#ffffff;
+  opacity:0;
+  transform:translateY(-8px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+  border-bottom:1px solid transparent;
+}
+
+.menu-overlay a:hover{
+  border-bottom:1px solid #ffffff;
+  width:fit-content;
+  margin:20px auto;
+}
+
+.menu-overlay.open a{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.menu-overlay.open a:nth-child(1){ transition-delay:0.10s; }
+.menu-overlay.open a:nth-child(2){ transition-delay:0.18s; }
+.menu-overlay.open a:nth-child(3){ transition-delay:0.26s; }
+
+.menu-close{
+  position:absolute;
+  top:55px;
+  right:30px;
+  background:transparent;
+  border:none;
+  color:#ffffff;
+  font-family:"antarctican-headline", sans-serif;
+  font-size:32px;
+  cursor:pointer;
+  z-index:60;
+  opacity:0;
+  transform:rotate(-90deg);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.menu-overlay.open .menu-close{
+  opacity:1;
+  transform:rotate(0deg);
+  transition-delay:0.1s;
+}
+
+.menu-button.hidden{
+  opacity:0;
+  pointer-events:none;
+}
+
+/* FACTS */
+.facts {
+  padding: 12px;
+  position: relative;
+}
+
+.facts-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 520px;
+}
+
+.blue-circle {
+  width: 411px;
+  height: 411px;
+  background-color: #244F6E;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  overflow: hidden;
+  margin-left: -100px;
+  z-index: -1;
+}
+
+@media screen and (min-width: 600px) and (max-width: 799px) {
+  .blue-circle {
+    width: 490px;
+    height: 490px;
+  }
+}
+
+@media screen and (min-width: 1100px) {
+  .blue-circle {
+    margin-left: 600px !important;
+     width: 550px !important;
+    height: 550px !important;
+  }
+}
+.circle-content {
+  width: 68%;
+  color: #ffffff;
+  margin-left: 100px;
+}
+
+.circle-content h2 {
+  color: #ffffff;
+  margin: 0 0 12px 0;
+}
+
+.circle-content ul {
+  margin: 0;
+  padding-left: 18px;
+   margin-left: 20px;
+   margin-top: 30px;
+}
+
+.circle-content li {
+  color: #ffffff;
+  line-height: 22px;
+  margin-bottom: 10px;
+  text-transform: none;
+}
+
+.pingu {
+  position: absolute;
+  width: 320px;
+  height: auto;
+  right: -110px;
+  bottom: 50px;
+  z-index: -1;
+  transition: width 0.3s ease;
+}
+
+@media screen and (min-width: 600px) and (max-width: 799px) {
+  .pingu {
+    width: 400px;
+    bottom: 40px;
+    left: 350px;
+  }
+}
+
+@media screen and (min-width: 1170px) {
+  .pingu {
+    width: 380px !important;
+    right: -50px !important;
+
+  }
+}
+
+/* ======================================================= */
+/* BREAKPOINT                                              */
+/* ======================================================= */
+
+/* TABLET BREAKPOINT (800px) */
+@media screen and (min-width: 800px) {
+  br {
+    display: none;
+  }
+  
+  h1{
+    font-family:"antarctican-headline", sans-serif;
+    font-size:100px;
+    font-style:normal;
+    font-weight:700;
+    line-height:80px;
+    letter-spacing:1.28px;
+    text-transform:uppercase;
+    color:#FFF;
+  }
+  
+  h2{
+    font-family:"antarctican-headline", sans-serif;
+    font-size:48px;
+    font-style:normal;
+    font-weight:500;
+    line-height:50px;
+    text-transform:uppercase;
+    color:#244F6E;
+    grid-column: 2 / -1 !important;
+  }
+
+  h3{
+    font-family:"antarctican-headline", sans-serif;
+    font-size:24px;
+    font-style:normal;
+    font-weight:400;
+    line-height:28px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:#244F6E;
+    grid-column: 3 / 6 !important;
+  }
+  h4{
+    font-family:"antarctican-headline", sans-serif;
+    font-size:9px;
+    font-weight:200;
+    font-family:"Plus Jakarta Sans", sans-serif;
+    font-style:light;
+
+  }
+  p{
+    font-family:"Plus Jakarta Sans", sans-serif;
+    font-size:12px;
+    font-style:normal;
+    font-weight:300;
+    line-height:20px;
+    letter-spacing:0.6px;
+    text-transform:capitalize;
+    grid-column: 3 / 7 !important;
+    padding-right: 20px;
+  }
+
+  li{
+    font-family:"Plus Jakarta Sans", sans-serif;
+    font-size:12px;
+    font-style:normal;
+    font-weight:300;
+    line-height:40px;
+    letter-spacing:0.6px;
+    text-transform:capitalize;
+    color:#ffffff;
+  }
+
+  .facts {
+    padding: 12px;
+    margin-top: 40px;
+  }
+
+  .facts-wrapper {
+    min-height: 620px;
+    max-width: 1200px;
+  }
+
+  .blue-circle {
+    width: 500px;
+    height: 500px;
+    margin-left: auto;
+    margin-right: -100px;
+    margin-top:-450px;
+  }
+
+  .circle-content li {
+    margin-left: -50px;
+  }
+
+  .circle-content h2 {
+    margin-bottom: 20px;
+    margin-left: -50px;
+  }
+
+.pingu {
+  position: absolute;
+  width: 350px;
+  height: auto;
+  right: -160px;
+  bottom: 50px;
+  z-index: -1;
+}
+}
+
+/* DESKTOP BREAKPOINT (1170px) */
+@media screen and (min-width: 1170px) {
+  br {
+    display: none;
+  }
+
+ h1{
+    font-family:"antarctican-headline", sans-serif;
+    font-size:120px;
+    font-style:normal;
+    font-weight:700;
+    line-height:80px;
+    letter-spacing:1.28px;
+    text-transform:uppercase;
+    color:#FFF;
+  }
+  
+  h2{
+    font-family:"antarctican-headline", sans-serif;
+    font-size:55px;
+    font-style:normal;
+    font-weight:500;
+    line-height:50px;
+    text-transform:uppercase;
+    color:#244F6E;
+    grid-column: 2 / -1 !important;
+  }
+
+  h3{
+    font-family:"antarctican-headline", sans-serif;
+    font-size:28px;
+    font-style:normal;
+    font-weight:400;
+    line-height:28px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:#244F6E;
+    grid-column: 3 / 6 !important;
+  }
+
+  h4{
+    font-family:"antarctican-headline", sans-serif;
+    font-size:9px;
+    font-weight:400;
+    font-family:"Plus Jakarta Sans", sans-serif;
+    font-style:light;
+
+  }
+
+  p{
+    font-family:"Plus Jakarta Sans", sans-serif;
+    font-size: 13px;
+    font-style:light;
+    font-weight:300;
+    line-height:20px;
+    letter-spacing:0.6px;
+    text-transform:capitalize;
+    grid-column: 3 / 7 !important;
+    padding-right: 20px;
+  }
+
+  li{
+    font-family:"Plus Jakarta Sans", sans-serif;
+    font-size: 13px;
+    font-style:light;
+    font-weight:300;
+    line-height:40px;
+    letter-spacing:0.6px;
+    text-transform:capitalize;
+    color:#ffffff;
+  }
+
+  .facts {
+    padding: 12px;
+    margin-top: 40px;
+  }
+
+  .facts-wrapper {
+    min-height: 620px;
+    max-width: 1200px;
+  }
+
+  .blue-circle {
+    width: 500px;
+    height: 500px;
+    margin-left: auto;
+    margin-right: -100px;
+    margin-top:-450px;
+  }
+
+  .circle-content li {
+    margin-left: -50px;
+  }
+
+  .circle-content h2 {
+    margin-bottom: 20px;
+    margin-left: -50px;
+  }
+
+.pingu {
+  position: absolute;
+  width: 350px;
+  height: auto;
+  right: -160px;
+  bottom: 45px;
+  z-index: -1;
+}
+}
+
+</style>
+</head>
+<body>
+
+  <header>
+    <div
+    <div class="topbar" style="background-color: #244F6E; position: relative;">
+      <img src="img/header_berge.png" width="100%" alt="Berglandschaft" style="display: block; width: 100%; height: 100vh; aspect-ratio: auto; object-fit: cover;" />
+      <img src="img/Logo.png" width="95" height="95" alt="Clear Island Logo" style="position: absolute; top: 40px; left: 20px; z-index: 10;" />
+      <style>
+        @media screen and (min-width: 1283px) {
+          img[alt="Clear Island Logo"] {
+        margin-top: -20px;
+          }
+        }
+      </style>
+
+
+      <button class="menu-button" id="menuButton" aria-label="Menü öffnen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    
+      </div>
+
+
+      <div class="menu-overlay" id="menuOverlay">
+        <button class="menu-close" id="menuClose" aria-label="Menü schliessen">✕</button>
+        <nav>
+          <a href="#lage">Lage</a>
+          <a href="#besonderheiten">Besonderheiten</a>
+          <a href="#geschichte">Geschichte</a>
+        </nav>
+      </div>
+
+      <h1 style="position: absolute; bottom: 20px; left: 20px; z-index: 10; margin-bottom: 0px;">CLEAR <br class="mobile-break"> ISLAND</h1>
+
+      <style>
+        @media screen and (min-width: 800px) {
+          h1 {
+            bottom: 50px !important;
+          }
+        }
+      </style>
+    </div>
+  </header>
+
+  <main>
+   
+    <section id="lage" class="lage" style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; padding: 12px;">
+      <h2 style="grid-column: 1 / -1;">LAGE &amp; GEOGRAFIE</h2>
+      <h3 style="grid-column: 2 / -1; margin-top: -20px;">WO LIEGT CLEAR ISLAND?</h3>
+      <p style="grid-column: 2 / 8; margin-top: -0px; margin-right: 5px; display: flex;">
+      Clear Island ist eine kleine, verschneite Insel im Wilhelm-Archipel vor der Westküste der Antarktischen Halbinsel. Sie gehört zu den Wauwermans-Inseln und ist deren nördlichste Insel. Die Insel liegt in der Bismarck-Strasse, direkt nördlich von Wednesday Island.
+      Clear Island befindet sich auf den Koordinaten 64°55′ S, 63°42′ W und ist unbewohnt. Die Landschaft ist geprägt von Schnee, Eis und felsigem Untergrund. Durch ihre abgelegene Lage gehört die Insel zu den unberührten Gebieten der Antarktis.
+      </p>
+      <img src="img/Karte.jpg" width="100%" alt="Karte mit Markierung" style="grid-column: 8 / 13; object-fit: cover; object-position: center; height: 100%;" />
+      <h4 style="grid-column: 8 / 13; margin-top: 5px; margin-right: 15px; margin-bottom: 0px;">Quelle: <a href="https://de.wikipedia.org/wiki/Clear_Island_(Antarktika)" target="_blank" style="color: #244F6E; text-decoration: none;">https://de.wikipedia.org/wiki/Clear_Island_(Antarktika)</a></h4>
+        </section>
+
+        <style>
+      @media screen and (min-width: 800px) {
+        .lage img {
+          grid-column: 7 / 11 !important;
+          margin-left: 10px;
+        }
+        
+        .lage h4 {
+          grid-column: 7 / 13 !important;
+          margin-left: 10px;
+        }
+      }
+    </style>
+
+    <section id="besonderheiten" class="besonderes" style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; padding: 12px;">
+      <h2 style="grid-column: 1 / -1; text-align: right; padding: 15px;">WAS MACHT CLEAR ISLAND BESONDERS?</h2>
+
+      <style>
+        @media screen and (min-width: 800px) {
+          .besonderes h2 {
+            grid-column: 6 / 14 !important;
+            text-align: left !important;
+            margin-top: 100px !important;
+          }
+        }
+      </style>
+     
+      <h3 style="grid-column: 6 / 13; margin-top: -20px; display: flex; padding: 10px;">WAS GIBT ES DORT ZU SEHEN?</h3>
+
+      <style>
+        @media screen and (min-width: 800px) {
+          .besonderes h3 {
+            grid-column: 7 / 13 !important;
+          }
+        }
+      </style>
+      <img src="img/Fels_Clear_Island.jpg" width="100%" alt="Eisberge am Meer" style="grid-column: 1 / 6; object-fit: cover; object-position: center; height: 100%; margin-left: -12px; display: flex; align-items: center; margin-top: -25px;" />
+
+      <style>
+        @media screen and (max-width: 500px) {
+          .besonderes img {
+        object-position: -80px center !important;
+          }
+        }
+      </style>
+
+    <style>
+      @media screen and (min-width: 800px) {
+        .besonderes img {
+          grid-column: 1 / 7 !important;
+        }
+      }
+    </style>
+    
+
+      <p style="grid-column: 6 / 13; margin-top: -40px; padding: 10px;">
+        Clear Island ist wegen ihrer gut erkennbaren Lage in der eisigen Landschaft besonders auffällig. Die Insel ist aus vielen Richtungen sichtbar und diente früher als wichtige Orientierungshilfe für Schiffe in den Gewässern rund um die Antarktische Halbinsel. 
+        Sie ist unbewohnt und zeigt eine ursprüngliche Natur ohne menschliche Einflüsse. Schnee, Eis und das kalte Meer prägen das typische Landschaftsbild der abgelegenen Antarktis. Gleichzeitig vermittelt die Insel einen Eindruck davon, wie unberührt diese Region bis heute geblieben ist.
+      </p>
+
+      <style>
+        @media screen and (min-width: 800px) {
+          .besonderes p {
+            grid-column: 7 / 12 !important;
+            align-items: flex-start !important;
+          }
+        }
+      </style>
+    </section>
+
+    <section id="geschichte" class="geschichte" style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; padding: 12px;">
+      <h2 style="grid-column: 1 / -1;">GESCHICHTE</h2>
+      <h3 style="grid-column: 2 / 10; margin-top: -20px;">ENTDECKUNG UND NAMENSGEBUNG</h3>
+
+      <p style="grid-column: 2 / 10; margin-top: -15px;">
+        Clear Island wurde bereits früh auf Karten eingezeichnet. Der spanische Name Isla Coy erschien 1950 auf einer argentinischen Landkarte. Später erhielt die Insel ihren heutigen englischen Namen Clear Island, der 1958 festgelegt wurde.
+        Der Name bedeutet „klar erkennbare Insel" und beschreibt eine wichtige Eigenschaft der Insel: Sie ist aus vielen Richtungen gut sichtbar und konnte deshalb als Orientierungspunkt für die Schifffahrt genutzt werden. Bis heute ist Clear Island unbewohnt geblieben und hat sich kaum verändert.
+      </p>
+
+      <style>
+        @media screen and (min-width: 800px) {
+          .geschichte {
+            margin-top: 100px !important;
+          }
+        }
+      </style>
+    </section>
+
+    <section class="facts">
+      <div class="facts-wrapper">
+        <div class="blue-circle">
+          <div class="circle-content">
+            <h2>FACTS</h2>
+            <ul>
+              <li>In der Antarktis leben Pinguine.</li>
+              <li>Keine Eisbären.</li>
+              <li>Clear Island ist unbewohnt.</li>
+              <li>Dort leben nur wenige Tiere.</li>
+            </ul>
+          </div>
+        </div>
+
+        <img src="img/Pingu.png" alt="Pinguin" class="pingu" />
+      </div>
+    </section>
+
+    <section class="abschluss" style="margin-top: -31px;">
+      <img src="img/Berge_Footer.jpg" width="100%" alt="Küstenlandschaft" style="margin-top: -90px;" />
+      <div style="background-color: #244F6E; padding: 20px; text-align: center; margin-top: -55px; position: relative;">
+        <img src="img/Logo.png" width="90" height="90" style="display: block; margin: 0px auto;" />
+        <a href="https://de.wikipedia.org/wiki/Clear_Island_(Antarktika)" target="_blank" style="position: absolute; bottom: 30px; right: 50px; color: #ffffff; text-decoration: none; font-size: 12px;">Wikipedia</a>
+        <div style="position: absolute; bottom: 30px; left: 50px; color: #ffffff; font-size: 12px;">
+          <div style="text-align: left;">
+            <p style="margin: 0; color: #ffffff;">Bildquelle:</p>
+            <a href="https://pixabay.com/users/alkalenski-5986485/" target="_blank" style="color: #ffffff; text-decoration: none; display: block;">alkalenski</a>
+            <a href="https://pixabay.com/de/users/girlart39-497315/" target="_blank" style="color: #ffffff; text-decoration: none;">girlart39</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+const menuButton = document.getElementById('menuButton');
+const menuOverlay = document.getElementById('menuOverlay');
+const menuClose = document.getElementById('menuClose');
+const menuLinks = menuOverlay.querySelectorAll('a');
+
+menuButton.addEventListener('click', function() {
+  menuOverlay.classList.add('open');
+  menuButton.classList.add('hidden');
+});
+
+menuClose.addEventListener('click', function() {
+  menuOverlay.classList.remove('open');
+  menuButton.classList.remove('hidden');
+});
+
+menuLinks.forEach(function(link) {
+  link.addEventListener('click', function() {
+    menuOverlay.classList.remove('open');
+    menuButton.classList.remove('hidden');
+  });
+});
+</script>
+
+</body>
+</html>
